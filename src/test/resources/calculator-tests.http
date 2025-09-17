@@ -1,0 +1,32 @@
+### Testes da Calculadora Simples
+
+### Health Check
+GET http://localhost:8080/actuator/health
+
+### Soma
+GET http://localhost:8080/api/calculator/calculate?operation=add&a=5&b=3
+
+### Subtração
+GET http://localhost:8080/api/calculator/calculate?operation=subtract&a=10&b=4
+
+### Multiplicação
+GET http://localhost:8080/api/calculator/calculate?operation=multiply&a=6&b=7
+
+### Divisão
+GET http://localhost:8080/api/calculator/calculate?operation=divide&a=15&b=3
+
+### Divisão por Zero (Erro)
+GET http://localhost:8080/api/calculator/calculate?operation=divide&a=10&b=0
+
+### Operação Inválida (Erro)
+GET http://localhost:8080/api/calculator/calculate?operation=invalid&a=5&b=3
+
+### Teste via POST
+POST http://localhost:8080/api/calculator/calculate
+Content-Type: application/json
+
+{
+  "operation": "add",
+  "a": 10,
+  "b": 20
+}
